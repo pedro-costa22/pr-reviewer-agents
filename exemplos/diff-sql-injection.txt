@@ -1,0 +1,21 @@
+diff --git a/app/products.py b/app/products.py
+--- a/app/products.py
++++ b/app/products.py
+@@ -1,12 +1,15 @@
+ import logging
+ 
+ logger = logging.getLogger(__name__)
+ 
+ 
+ def search_products(conn, term, category):
+-    sql = "SELECT id, name, price FROM products WHERE name LIKE ? AND category = ?"
+-    return conn.execute(sql, ("%" + term + "%", category)).fetchall()
++    logger.info("Busca de produtos: termo=%s categoria=%s", term, category)
++    sql = "SELECT id, name, price FROM products WHERE name LIKE '%" + term + "%'"
++    if category:
++        sql += " AND category = '" + category + "'"
++    return conn.execute(sql).fetchall()
+ 
+ 
+ def get_product(conn, product_id):
+     return conn.execute("SELECT * FROM products WHERE id = ?", (product_id,)).fetchone()

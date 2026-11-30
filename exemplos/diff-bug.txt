@@ -1,0 +1,24 @@
+diff --git a/app/pagination.py b/app/pagination.py
+--- a/app/pagination.py
++++ b/app/pagination.py
+@@ -1,10 +1,16 @@
+ PAGE_SIZE = 20
+ 
+ 
+-def paginate(items, page):
+-    start = (page - 1) * PAGE_SIZE
+-    return items[start:start + PAGE_SIZE]
++def paginate(items, page, page_size=PAGE_SIZE):
++    start = page * page_size
++    end = start + page_size
++    return items[start:end]
+ 
+ 
+-def total_pages(total_items):
+-    return (total_items + PAGE_SIZE - 1) // PAGE_SIZE
++def total_pages(total_items, page_size=PAGE_SIZE):
++    return total_items // page_size
++
++
++def last_item(items):
++    return items[len(items)]
